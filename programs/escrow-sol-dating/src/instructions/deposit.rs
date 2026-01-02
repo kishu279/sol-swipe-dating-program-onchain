@@ -67,7 +67,8 @@ impl <'info> Deposit <'info> {
         escrow_profile.bump = bumps.escrow_profile;
         
         // calculate the nonce
-        escrow_profile.nonce = amount.checked_div(self.escrow_config.swipe_price).unwrap() as u64;
+        let new_swipes = amount.checked_div(self.escrow_config.swipe_price).unwrap() as u64;
+escrow_profile.nonce = escrow_profile.nonce.checked_add(new_swipes).unwrap();
 
         // cpi to transfer the funds from the user ata to vault
         let cpi_context = CpiContext::new(

@@ -8,11 +8,14 @@ skip-lint = false
 [programs.localnet]
 escrow_sol_dating = "3rUhRXxZJgjnGcfFuRdK1iAEhccW9pPMDfNSjZryzzRX"
 
+[programs.devnet]
+escrow_sol_dating = "3rUhRXxZJgjnGcfFuRdK1iAEhccW9pPMDfNSjZryzzRX"
+
 [registry]
 url = "https://api.apr.dev"
 
 [provider]
-cluster = "localnet"
+cluster = "devnet"
 wallet = "~/.config/solana/id.json"
 
 [scripts]
